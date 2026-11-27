@@ -8,7 +8,7 @@ export default function CheckoutModal({
   isOpen, 
   onClose, 
   courseTitle = "Import & Export Full Course", 
-  coursePrice = 15000, 
+  coursePrice = 9990, 
   courseId,
   onPaymentSuccess 
 }) {

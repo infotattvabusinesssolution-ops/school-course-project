@@ -14,7 +14,7 @@ export default function CartWishlistDrawer({
     {
       id: 1,
       title: 'Import & Export Full Course',
-      price: 'R15,000',
+      price: 'R9,990',
       tag: 'Best Seller',
       perks: 'Free Company Registration + Website'
     }
@@ -131,7 +131,7 @@ export default function CartWishlistDrawer({
           <div className="p-6 border-t border-slate-200 bg-slate-50 space-y-3">
             <div className="flex justify-between text-sm font-bold text-crmisa-accentNavy">
               <span>Subtotal:</span>
-              <span className="text-crmisa-navy text-lg font-black">R15,000</span>
+              <span className="text-crmisa-navy text-lg font-black">R9,990</span>
             </div>
             <button
               onClick={() => {

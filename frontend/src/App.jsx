@@ -130,7 +130,7 @@ export default function App() {
   const [checkoutCourse, setCheckoutCourse] = useState({
     id: null,
     title: "Import & Export Full Course",
-    price: "R15000",
+    price: "R9990",
   });
 
   const [toastMessage, setToastMessage] = useState(null);
