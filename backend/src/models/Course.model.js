@@ -25,6 +25,16 @@ const courseSchema = new mongoose.Schema(
       type: [String],
       default: [],
     },
+    modules: [
+      {
+        moduleNumber: { type: Number, required: true },
+        title: { type: String, required: true },
+        description: { type: String, default: "" },
+        duration: { type: String, default: "45 mins" },
+        topics: [{ type: String }],
+        keyDocuments: [{ type: String }],
+      },
+    ],
     category: {
       type: String,
       required: [true, "Category is required"],

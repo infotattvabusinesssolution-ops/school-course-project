@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+ import React, { useState, useEffect } from "react";
 import { Routes, Route, useLocation, useNavigate, useNavigationType, Navigate } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
@@ -43,6 +43,7 @@ import CertificatePage from "./pages/CertificatePage";
 import ExamPage from "./pages/ExamPage";
 import ExamResultPage from "./pages/ExamResultPage";
 import PaymentSuccessPage from "./pages/PaymentSuccessPage";
+import LandedCostCalculatorPage from "./pages/LandedCostCalculatorPage";
 import NotFoundPage from "./pages/NotFoundPage";
 import CookieConsent from "./components/CookieConsent";
 
@@ -189,7 +190,7 @@ export default function App() {
   );
 
   return (
-    <div className="min-h-screen flex flex-col justify-between bg-crmisa-navy font-sans selection:bg-sky-400 selection:text-crmisa-navy overflow-x-hidden">
+    <div className="min-h-screen flex flex-col justify-between bg-crmisa-navy font-sans selection:bg-sky-400 selection:text-crmisa-navy overflow-x-hidden print:bg-white print:min-h-0 print:block">
       <CookieConsent />
       {!hideLayout && (
         <Navbar
@@ -263,6 +264,7 @@ export default function App() {
           <Route path="/course/:id/exam" element={<ExamPage />} />
           <Route path="/course/:id/exam/result" element={<ExamResultPage />} />
           <Route path="/payment-success" element={<PaymentSuccessPage />} />
+          <Route path="/cost-calculator" element={<LandedCostCalculatorPage />} />
 
           {/* Student Routes */}
           <Route path="/dashboard" element={<DashboardLayout onLogout={handleLogout} />}>
@@ -270,6 +272,7 @@ export default function App() {
             <Route path="courses" element={<DashboardCourses />} />
             <Route path="ebooks" element={<DashboardEbooks />} />
             <Route path="exams" element={<DashboardExams />} />
+            <Route path="calculator" element={<LandedCostCalculatorPage />} />
             <Route path="profile" element={<DashboardProfile />} />
           </Route>
           <Route path="/course-premium/:id" element={<CourseDetailsPremiumPage />} />

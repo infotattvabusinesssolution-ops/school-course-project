@@ -223,7 +223,9 @@ export default function AdminCourseTab() {
                         </div>
                         <div>
                           <div className="font-bold text-crmisa-navy line-clamp-1">{course.title}</div>
-                          <div className="text-xs text-slate-500 mt-1">{course.category} • {course.level}</div>
+                          <div className="text-xs text-slate-500 mt-1">
+                            {course.modules?.length ? `${course.modules.length} Modules • ` : ''}{course.category} • {course.level}
+                          </div>
                         </div>
                       </div>
                     </td>

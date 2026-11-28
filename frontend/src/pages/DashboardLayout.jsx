@@ -11,7 +11,8 @@ import {
   BookOpen,
   Settings,
   Camera,
-  LogOut
+  LogOut,
+  Calculator
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import api from "../lib/axios";
@@ -76,6 +77,7 @@ export default function DashboardLayout({ onLogout }) {
     { id: 'courses', path: '/dashboard/courses', label: 'Courses', icon: BookOpen },
     { id: 'ebooks', path: '/dashboard/ebooks', label: 'E-Books', icon: BookOpenIcon },
     { id: 'exams', path: '/dashboard/exams', label: 'Exams', icon: Award },
+    { id: 'calculator', path: '/dashboard/calculator', label: 'Cost Calculator', icon: Calculator },
     { id: 'profile', path: '/dashboard/profile', label: 'Profile', icon: Settings }
   ];
 

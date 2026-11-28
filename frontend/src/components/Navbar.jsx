@@ -39,6 +39,7 @@ export default function Navbar({
     { name: 'About Us', path: '/about' },
     { name: 'Courses', path: '/courses' },
     { name: 'E-book', path: '/ebook' },
+    { name: 'Cost Calculator', path: '/cost-calculator' },
     { name: 'Forum', path: '/forum' },
     { name: 'Blog', path: '/blogs' },
     { name: 'RSS Feeds', path: '/rss-feeds', mobileOnly: true },
@@ -87,7 +88,7 @@ export default function Navbar({
   return (
     <>
       <header 
-        className={`w-full z-[60] transition-all duration-300 transform ${showNavbar ? 'translate-y-0' : '-translate-y-full'} ${
+        className={`w-full z-[60] transition-all duration-300 transform print:hidden ${showNavbar ? 'translate-y-0' : '-translate-y-full'} ${
           location.pathname.startsWith('/dashboard') 
             ? 'fixed top-0 bg-white shadow-sm border-b border-slate-200' 
             : 'fixed top-0 bg-white/90 sm:bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-200/50'

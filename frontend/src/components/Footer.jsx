@@ -4,7 +4,7 @@ import { Phone, Mail, MapPin, ExternalLink, Shield, Globe, Award, HelpCircle } f
 
 export default function Footer() {
   return (
-    <footer className="bg-slate-950 text-slate-400 pt-16 pb-8 border-t border-slate-800 font-sans">
+    <footer className="bg-slate-950 text-slate-400 pt-16 pb-8 border-t border-slate-800 font-sans print:hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Top Grid: 4 Columns */}

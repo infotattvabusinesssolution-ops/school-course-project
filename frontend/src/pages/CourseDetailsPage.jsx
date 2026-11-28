@@ -211,6 +211,106 @@ export default function CourseDetailsPage({ onOpenEnrol, initialModuleId = null 
               </section>
             )}
 
+            {/* Course Curriculum & Modules Breakdown */}
+            {course.modules && course.modules.length > 0 && (
+              <section>
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+                  <div>
+                    <h2 className="text-2xl font-bold text-crmisa-navy">Course Curriculum</h2>
+                    <p className="text-sm text-slate-500 mt-1">
+                      {course.modules.length} Practical Modules • South African Statutory &amp; Operational Standards
+                    </p>
+                  </div>
+                  <span className="text-xs font-bold text-blue-700 bg-blue-50 px-3 py-1.5 rounded-full border border-blue-100 self-start sm:self-auto">
+                    Full Practical Syllabus
+                  </span>
+                </div>
+
+                <div className="space-y-3">
+                  {course.modules.map((mod, idx) => {
+                    const isExpanded = expandedModule === mod.moduleNumber;
+                    return (
+                      <div 
+                        key={idx} 
+                        className="border border-slate-200 rounded-xl overflow-hidden transition-all bg-white hover:border-slate-300"
+                      >
+                        <button
+                          type="button"
+                          onClick={() => toggleAccordion(mod.moduleNumber)}
+                          className="w-full p-4 sm:p-5 flex items-start sm:items-center justify-between gap-4 text-left bg-slate-50/60 hover:bg-slate-100/70 transition-colors cursor-pointer"
+                        >
+                          <div className="flex items-start sm:items-center gap-3.5">
+                            <span className="w-8 h-8 rounded-lg bg-crmisa-navy text-white flex items-center justify-center font-black text-xs shrink-0 shadow-xs">
+                              {mod.moduleNumber}
+                            </span>
+                            <div>
+                              <h3 className="text-base font-bold text-crmisa-navy">
+                                {mod.title}
+                              </h3>
+                              <div className="flex items-center gap-3 text-xs text-slate-500 mt-1">
+                                <span>{mod.duration || '45 mins'}</span>
+                                <span>•</span>
+                                <span>{mod.topics?.length || 0} Core Topics</span>
+                                {mod.keyDocuments?.length > 0 && (
+                                  <>
+                                    <span>•</span>
+                                    <span className="text-blue-700 font-semibold">{mod.keyDocuments.length} Statutory Forms</span>
+                                  </>
+                                )}
+                              </div>
+                            </div>
+                          </div>
+                          
+                          <div className={`p-1.5 rounded-md text-slate-400 transition-transform ${isExpanded ? 'rotate-180 text-crmisa-navy' : ''}`}>
+                            <ChevronDownIcon className="w-5 h-5" />
+                          </div>
+                        </button>
+
+                        {isExpanded && (
+                          <div className="p-5 border-t border-slate-200 bg-white space-y-4 text-sm animate-in fade-in duration-200">
+                            {mod.description && (
+                              <p className="text-slate-600 leading-relaxed font-medium">
+                                {mod.description}
+                              </p>
+                            )}
+
+                            {mod.topics && mod.topics.length > 0 && (
+                              <div>
+                                <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Key Learning Topics:</h4>
+                                <div className="space-y-1.5">
+                                  {mod.topics.map((t, tIdx) => (
+                                    <div key={tIdx} className="flex items-start gap-2 text-slate-700 text-xs sm:text-sm">
+                                      <span className="text-blue-600 font-bold shrink-0 mt-0.5">•</span>
+                                      <span>{t}</span>
+                                    </div>
+                                  ))}
+                                </div>
+                              </div>
+                            )}
+
+                            {mod.keyDocuments && mod.keyDocuments.length > 0 && (
+                              <div className="p-3 bg-amber-50/60 rounded-lg border border-amber-200">
+                                <h4 className="text-[11px] font-bold text-amber-900 uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+                                  <span>Official Documents &amp; Forms Covered:</span>
+                                </h4>
+                                <div className="flex flex-wrap gap-1.5">
+                                  {mod.keyDocuments.map((doc, dIdx) => (
+                                    <span key={dIdx} className="text-[11px] font-semibold text-amber-800 bg-white px-2 py-0.5 rounded border border-amber-200">
+                                      📄 {doc}
+                                    </span>
+                                  ))}
+                                </div>
+                              </div>
+                            )}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </section>
+            )}
+
 
             {/* Student Reviews Section */}
             <section className="pt-8 border-t border-slate-200">
